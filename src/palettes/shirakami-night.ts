@@ -19,31 +19,46 @@ const text = {
   fg4: '#3a4456',
 } satisfies Partial<Palette>;
 
-const accents = {
-  fubuki: '#6fd3ec',
-  sky: '#86aefc',
-  sukonbu: '#a3dbb0',
-  fox: '#f2bd7f',
-  sakura: '#ecabd5',
-  aurora: '#b7a3f3',
-  kurokami: '#e49597',
-  ice: '#acc8e4',
-} satisfies Partial<Palette>;
+const fubuki = '#6fd3ec';
+const sky = '#86aefc';
+const sukonbu = '#a3dbb0';
+const fox = '#f2bd7f';
+const sakura = '#ecabd5';
+const aurora = '#b7a3f3';
+const kurokami = '#e49597';
+const ice = '#acc8e4';
 
-export const night: Palette = {
+export const shirakamiNight: Palette = {
   ...surfaces,
   ...text,
-  ...accents,
+  accent: fubuki,
+  accentHover: ice,
+  red: kurokami,
+  yellow: fox,
+  green: sukonbu,
+  cyan: fubuki,
+  blue: sky,
+  magenta: sakura,
+  purple: aurora,
+  syntax: {
+    keyword: fubuki,
+    function: sky,
+    string: sukonbu,
+    constant: fox,
+    type: aurora,
+    special: sakura,
+    property: ice,
+  },
   onAccent: surfaces.bg0,
   shadow: '#00000066',
   ansi: {
     black: text.fg4,
-    red: accents.kurokami,
-    green: accents.sukonbu,
-    yellow: accents.fox,
-    blue: accents.sky,
-    magenta: accents.sakura,
-    cyan: accents.fubuki,
+    red: kurokami,
+    green: sukonbu,
+    yellow: fox,
+    blue: sky,
+    magenta: sakura,
+    cyan: fubuki,
     white: text.fg1,
     brightBlack: text.fg3,
     brightRed: '#f6aeaf',

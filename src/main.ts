@@ -1,8 +1,10 @@
 import { writeFile } from 'node:fs/promises';
 import { getBaseColors } from './colors/base';
 import { findContrastFailures } from './contrast';
-import { day } from './palettes/day';
-import { night } from './palettes/night';
+import { kurokamiDay } from './palettes/kurokami-day';
+import { kurokamiNight } from './palettes/kurokami-night';
+import { shirakamiDay } from './palettes/shirakami-day';
+import { shirakamiNight } from './palettes/shirakami-night';
 import { getSemanticColors } from './semantic-colors';
 import type { Palette } from './shared';
 import { getBaseTokenColors } from './token-colors/base';
@@ -22,8 +24,34 @@ interface Variant {
 }
 
 const variants: Variant[] = [
-  { name: 'Fubuki Night', type: 'dark', path: './themes/fubuki-night.json', palette: night, accentMinimum: 7 },
-  { name: 'Fubuki Day', type: 'light', path: './themes/fubuki-day.json', palette: day, accentMinimum: 4.5 },
+  {
+    name: 'Shirakami Night',
+    type: 'dark',
+    path: './themes/shirakami-night.json',
+    palette: shirakamiNight,
+    accentMinimum: 7,
+  },
+  {
+    name: 'Shirakami Day',
+    type: 'light',
+    path: './themes/shirakami-day.json',
+    palette: shirakamiDay,
+    accentMinimum: 4.5,
+  },
+  {
+    name: 'Kurokami Night',
+    type: 'dark',
+    path: './themes/kurokami-night.json',
+    palette: kurokamiNight,
+    accentMinimum: 7,
+  },
+  {
+    name: 'Kurokami Day',
+    type: 'light',
+    path: './themes/kurokami-day.json',
+    palette: kurokamiDay,
+    accentMinimum: 4.5,
+  },
 ];
 
 const generateJson = ({ name, type, palette }: Variant) => ({

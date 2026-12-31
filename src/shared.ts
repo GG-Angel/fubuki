@@ -18,14 +18,26 @@ export interface Palette {
   fg3: HexColor;
   fg4: HexColor;
 
-  fubuki: HexColor;
-  sky: HexColor;
-  sukonbu: HexColor;
-  fox: HexColor;
-  sakura: HexColor;
-  aurora: HexColor;
-  kurokami: HexColor;
-  ice: HexColor;
+  accent: HexColor;
+  accentHover: HexColor;
+
+  red: HexColor;
+  yellow: HexColor;
+  green: HexColor;
+  cyan: HexColor;
+  blue: HexColor;
+  magenta: HexColor;
+  purple: HexColor;
+
+  syntax: {
+    keyword: HexColor;
+    function: HexColor;
+    string: HexColor;
+    constant: HexColor;
+    type: HexColor;
+    special: HexColor;
+    property: HexColor;
+  };
 
   onAccent: HexColor;
   shadow: HexColor;
@@ -50,7 +62,9 @@ export interface Palette {
   };
 }
 
-export type ColorKey = Exclude<keyof Palette, 'ansi'>;
+export type ColorKey = Exclude<keyof Palette, 'syntax' | 'ansi'>;
+
+export type SyntaxRole = keyof Palette['syntax'];
 
 export const withAlpha = (color: HexColor, opacity: number): HexColor =>
   `${color}${Math.round(opacity * 255)

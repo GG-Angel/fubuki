@@ -1,7 +1,7 @@
 import type { Getter } from './types';
 
 export const getBaseTokenColors: Getter = (palette) => {
-  const { aurora, fg0, fg1, fg2, fg3, fox, fubuki, ice, kurokami, sakura, sky, sukonbu } = palette;
+  const { fg0, fg1, fg2, fg3, red, syntax, yellow } = palette;
 
   return [
     {
@@ -32,12 +32,12 @@ export const getBaseTokenColors: Getter = (palette) => {
     {
       name: 'Constants',
       scope: ['variable.other.constant', 'variable.other.enummember', 'constant.other', 'entity.name.constant'],
-      settings: { foreground: fox },
+      settings: { foreground: syntax.constant },
     },
     {
       name: 'Language variables',
       scope: ['variable.language'],
-      settings: { foreground: aurora, fontStyle: 'italic' },
+      settings: { foreground: syntax.type, fontStyle: 'italic' },
     },
     {
       name: 'Keywords',
@@ -49,17 +49,17 @@ export const getBaseTokenColors: Getter = (palette) => {
         'keyword.operator.expression',
         'keyword.operator.wordlike',
       ],
-      settings: { foreground: fubuki },
+      settings: { foreground: syntax.keyword },
     },
     {
       name: 'Module keywords',
       scope: ['keyword.control.import', 'keyword.control.export', 'keyword.control.from', 'keyword.control.default'],
-      settings: { foreground: fubuki, fontStyle: 'italic' },
+      settings: { foreground: syntax.keyword, fontStyle: 'italic' },
     },
     {
       name: 'Operators',
       scope: ['keyword.operator', 'punctuation.separator.key-value', 'storage.type.function.arrow'],
-      settings: { foreground: ice },
+      settings: { foreground: syntax.property },
     },
     {
       name: 'Punctuation',
@@ -69,7 +69,7 @@ export const getBaseTokenColors: Getter = (palette) => {
     {
       name: 'Functions',
       scope: ['entity.name.function', 'support.function', 'variable.function'],
-      settings: { foreground: sky },
+      settings: { foreground: syntax.function },
     },
     {
       name: 'Types',
@@ -82,12 +82,12 @@ export const getBaseTokenColors: Getter = (palette) => {
         'support.class',
         'storage.type.primitive',
       ],
-      settings: { foreground: aurora },
+      settings: { foreground: syntax.type },
     },
     {
       name: 'Strings',
       scope: ['string', 'punctuation.definition.string'],
-      settings: { foreground: sukonbu },
+      settings: { foreground: syntax.string },
     },
     {
       name: 'Escapes and interpolation',
@@ -97,17 +97,17 @@ export const getBaseTokenColors: Getter = (palette) => {
         'punctuation.definition.template-expression',
         'punctuation.section.embedded',
       ],
-      settings: { foreground: sakura },
+      settings: { foreground: syntax.special },
     },
     {
       name: 'Regular expressions',
       scope: ['string.regexp'],
-      settings: { foreground: sakura },
+      settings: { foreground: syntax.special },
     },
     {
       name: 'Literals',
       scope: ['constant.numeric', 'constant.language', 'support.constant'],
-      settings: { foreground: fox },
+      settings: { foreground: syntax.constant },
     },
     {
       name: 'Decorators and macros',
@@ -120,7 +120,7 @@ export const getBaseTokenColors: Getter = (palette) => {
         'entity.name.function.macro',
         'entity.name.function.preprocessor',
       ],
-      settings: { foreground: sakura, fontStyle: 'italic' },
+      settings: { foreground: syntax.special, fontStyle: 'italic' },
     },
     {
       name: 'Properties',
@@ -133,17 +133,17 @@ export const getBaseTokenColors: Getter = (palette) => {
         'support.type.vendored.property-name',
         'entity.name.field',
       ],
-      settings: { foreground: ice },
+      settings: { foreground: syntax.property },
     },
     {
       name: 'Invalid',
       scope: ['invalid', 'invalid.illegal'],
-      settings: { foreground: kurokami },
+      settings: { foreground: red },
     },
     {
       name: 'Deprecated',
       scope: ['invalid.deprecated'],
-      settings: { foreground: fox, fontStyle: 'strikethrough' },
+      settings: { foreground: yellow, fontStyle: 'strikethrough' },
     },
   ];
 };

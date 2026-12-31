@@ -1,7 +1,7 @@
 import type { Getter } from '../types';
 
 export const getJsonYamlTomlColors: Getter = (palette) => {
-  const { fubuki } = palette;
+  const { syntax } = palette;
 
   return [
     {
@@ -12,7 +12,7 @@ export const getJsonYamlTomlColors: Getter = (palette) => {
         'entity.name.tag.yaml',
         'keyword.key.toml',
       ],
-      settings: { foreground: fubuki },
+      settings: { foreground: syntax.keyword },
     },
   ];
 };

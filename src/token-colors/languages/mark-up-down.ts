@@ -1,23 +1,23 @@
 import type { Getter } from '../types';
 
 export const getMarkUpDownColors: Getter = (palette) => {
-  const { fg2, fox, fubuki, sakura, sky, sukonbu } = palette;
+  const { fg2, syntax } = palette;
 
   return [
     {
       name: 'Markdown headings',
       scope: ['markup.heading', 'markup.heading entity.name', 'entity.name.section'],
-      settings: { foreground: fubuki, fontStyle: 'bold' },
+      settings: { foreground: syntax.keyword, fontStyle: 'bold' },
     },
     {
       name: 'Markdown bold',
       scope: ['markup.bold'],
-      settings: { foreground: fox, fontStyle: 'bold' },
+      settings: { foreground: syntax.constant, fontStyle: 'bold' },
     },
     {
       name: 'Markdown italic',
       scope: ['markup.italic'],
-      settings: { foreground: sakura, fontStyle: 'italic' },
+      settings: { foreground: syntax.special, fontStyle: 'italic' },
     },
     {
       name: 'Markdown strikethrough',
@@ -27,12 +27,12 @@ export const getMarkUpDownColors: Getter = (palette) => {
     {
       name: 'Markdown links',
       scope: ['markup.underline.link', 'string.other.link'],
-      settings: { foreground: sky, fontStyle: 'underline' },
+      settings: { foreground: syntax.function, fontStyle: 'underline' },
     },
     {
       name: 'Markdown code',
       scope: ['markup.inline.raw', 'markup.fenced_code', 'markup.raw'],
-      settings: { foreground: sukonbu },
+      settings: { foreground: syntax.string },
     },
     {
       name: 'Markdown quotes',
@@ -42,7 +42,7 @@ export const getMarkUpDownColors: Getter = (palette) => {
     {
       name: 'Markdown list markers',
       scope: ['markup.list punctuation.definition.list'],
-      settings: { foreground: fubuki },
+      settings: { foreground: syntax.keyword },
     },
   ];
 };

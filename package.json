@@ -1,7 +1,7 @@
 {
-  "name": "fubuki-night",
-  "displayName": "Fubuki Night",
-  "description": "Minimal, readable dark and light themes inspired by Shirakami Fubuki",
+  "name": "fubuki",
+  "displayName": "Fubuki",
+  "description": "Minimal, readable dark and light themes inspired by Shirakami Fubuki and Kurokami Fubuki",
   "version": "0.0.0",
   "author": "GG-Angel (https://github.com/GG-Angel)",
   "publisher": "gg-angel",
@@ -34,14 +34,24 @@
   "contributes": {
     "themes": [
       {
-        "label": "Fubuki Night",
+        "label": "Shirakami Night",
         "uiTheme": "vs-dark",
-        "path": "./themes/fubuki-night.json"
+        "path": "./themes/shirakami-night.json"
       },
       {
-        "label": "Fubuki Day",
+        "label": "Shirakami Day",
         "uiTheme": "vs",
-        "path": "./themes/fubuki-day.json"
+        "path": "./themes/shirakami-day.json"
+      },
+      {
+        "label": "Kurokami Night",
+        "uiTheme": "vs-dark",
+        "path": "./themes/kurokami-night.json"
+      },
+      {
+        "label": "Kurokami Day",
+        "uiTheme": "vs",
+        "path": "./themes/kurokami-day.json"
       }
     ]
   },

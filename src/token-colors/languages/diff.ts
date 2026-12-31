@@ -1,28 +1,28 @@
 import type { Getter } from '../types';
 
 export const getDiffColors: Getter = (palette) => {
-  const { aurora, kurokami, sky, sukonbu } = palette;
+  const { blue, green, purple, red } = palette;
 
   return [
     {
       name: 'Diff inserted',
       scope: ['markup.inserted', 'punctuation.definition.inserted'],
-      settings: { foreground: sukonbu },
+      settings: { foreground: green },
     },
     {
       name: 'Diff deleted',
       scope: ['markup.deleted', 'punctuation.definition.deleted'],
-      settings: { foreground: kurokami },
+      settings: { foreground: red },
     },
     {
       name: 'Diff changed',
       scope: ['markup.changed'],
-      settings: { foreground: sky },
+      settings: { foreground: blue },
     },
     {
       name: 'Diff headers',
       scope: ['meta.diff.range', 'meta.diff.header'],
-      settings: { foreground: aurora },
+      settings: { foreground: purple },
     },
   ];
 };

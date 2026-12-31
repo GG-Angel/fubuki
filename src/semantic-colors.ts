@@ -1,15 +1,15 @@
 import type { Palette } from './shared';
 
 export const getSemanticColors = (palette: Palette) => {
-  const { fg0, ice, sakura, aurora } = palette;
+  const { fg0, syntax } = palette;
 
   return {
     'variable.readonly': fg0,
-    'property.readonly': ice,
-    typeParameter: { foreground: aurora, italic: true },
-    decorator: { foreground: sakura, italic: true },
-    macro: sakura,
-    selfKeyword: { foreground: aurora, italic: true },
+    'property.readonly': syntax.property,
+    typeParameter: { foreground: syntax.type, italic: true },
+    decorator: { foreground: syntax.special, italic: true },
+    macro: syntax.special,
+    selfKeyword: { foreground: syntax.type, italic: true },
     '*.deprecated': { strikethrough: true },
   };
 };
