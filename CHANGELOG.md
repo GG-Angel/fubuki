@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.1.0](https://github.com/GG-Angel/fubuki/compare/fubuki-v1.0.0...fubuki-v1.1.0) (2026-12-31)
+
+
+### Features
+
+* add extension icon ([145c9dc](https://github.com/GG-Angel/fubuki/commit/145c9dc9d3d802a63f507002e61b4ba1f42d4ab4))
+
 ## 1.0.0 (2026-12-31)
 
 
