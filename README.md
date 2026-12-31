@@ -10,7 +10,7 @@ VS Code themes inspired by Hololive's [Shirakami Fubuki](https://hololive.hololi
 ## Install
 
 ```sh
-code --install-extension gg-angel.fubuki
+code --install-extension ggangel.fubuki
 ```
 
 <details>

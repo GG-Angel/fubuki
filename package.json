@@ -4,7 +4,7 @@
   "description": "Dark and light themes inspired by Hololive's Shirakami Fubuki and Kurokami Fubuki",
   "version": "0.0.0",
   "author": "GG-Angel (https://github.com/GG-Angel)",
-  "publisher": "gg-angel",
+  "publisher": "ggangel",
   "engines": {
     "vscode": "^1.80.0"
   },
