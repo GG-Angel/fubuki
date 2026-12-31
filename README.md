@@ -2,10 +2,10 @@
 
 VS Code themes inspired by Hololive's [Shirakami Fubuki](https://hololive.hololivepro.com/en/talents/shirakami-fubuki/ "omg it's the girl from fortnite") and her alter ego, [Kurokami Fubuki](https://hololive.wiki/wiki/Shirakami_Fubuki#Kurokami).
 
-|           | Night                                          | Day                                        |
-| --------- | ---------------------------------------------- | ------------------------------------------ |
-| Shirakami | ![Shirakami Night](images/shirakami-night.png) | ![Shirakami Day](images/shirakami-day.png) |
-| Kurokami  | ![Kurokami Night](images/kurokami-night.png)   | ![Kurokami Day](images/kurokami-day.png)   |
+|                  | Night                                                 | Day                                               |
+| ---------------- | ----------------------------------------------------- | ------------------------------------------------- |
+| Shirakami Fubuki | ![Shirakami Fubuki Night](images/shirakami-night.png) | ![Shirakami Fubuki Day](images/shirakami-day.png) |
+| Kurokami Fubuki  | ![Kurokami Fubuki Night](images/kurokami-night.png)   | ![Kurokami Fubuki Day](images/kurokami-day.png)   |
 
 ## Install
 
@@ -30,10 +30,10 @@ code --install-extension fubuki.vsix
 
 ```jsonc
 "workbench.colorCustomizations": {
-  "[Shirakami Night]": { "editor.background": "#0e1117" }
+  "[Shirakami Fubuki Night]": { "editor.background": "#0e1117" }
 },
 "editor.tokenColorCustomizations": {
-  "[Shirakami Night]": { "comments": "#7c89a0" }
+  "[Shirakami Fubuki Night]": { "comments": "#7c89a0" }
 }
 ```
 

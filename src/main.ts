@@ -23,28 +23,28 @@ interface Variant {
 
 const variants: Variant[] = [
   {
-    name: 'Shirakami Night',
+    name: 'Shirakami Fubuki Night',
     type: 'dark',
     path: './themes/shirakami-night.json',
     palette: shirakamiNight,
     colorMinimum: 7,
   },
   {
-    name: 'Shirakami Day',
+    name: 'Shirakami Fubuki Day',
     type: 'light',
     path: './themes/shirakami-day.json',
     palette: shirakamiDay,
     colorMinimum: 4.5,
   },
   {
-    name: 'Kurokami Night',
+    name: 'Kurokami Fubuki Night',
     type: 'dark',
     path: './themes/kurokami-night.json',
     palette: kurokamiNight,
     colorMinimum: 7,
   },
   {
-    name: 'Kurokami Day',
+    name: 'Kurokami Fubuki Day',
     type: 'light',
     path: './themes/kurokami-day.json',
     palette: kurokamiDay,

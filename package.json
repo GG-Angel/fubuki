@@ -33,22 +33,22 @@
   "contributes": {
     "themes": [
       {
-        "label": "Shirakami Night",
+        "label": "Shirakami Fubuki Night",
         "uiTheme": "vs-dark",
         "path": "./themes/shirakami-night.json"
       },
       {
-        "label": "Shirakami Day",
+        "label": "Shirakami Fubuki Day",
         "uiTheme": "vs",
         "path": "./themes/shirakami-day.json"
       },
       {
-        "label": "Kurokami Night",
+        "label": "Kurokami Fubuki Night",
         "uiTheme": "vs-dark",
         "path": "./themes/kurokami-night.json"
       },
       {
-        "label": "Kurokami Day",
+        "label": "Kurokami Fubuki Day",
         "uiTheme": "vs",
         "path": "./themes/kurokami-day.json"
       }
