@@ -5,6 +5,7 @@
   "version": "1.0.0",
   "author": "GG-Angel (https://github.com/GG-Angel)",
   "publisher": "ggangel",
+  "icon": "images/icon.png",
   "engines": {
     "vscode": "^1.80.0"
   },
