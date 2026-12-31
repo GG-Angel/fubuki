@@ -1,8 +1,7 @@
-import { colors } from '../../shared';
 import type { Getter } from '../types';
 
-export const getDiffColors: Getter = () => {
-  const { aurora, kurokami, sky, sukonbu } = colors;
+export const getDiffColors: Getter = (palette) => {
+  const { aurora, kurokami, sky, sukonbu } = palette;
 
   return [
     {

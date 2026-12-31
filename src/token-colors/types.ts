@@ -1,3 +1,5 @@
+import type { Palette } from '../shared';
+
 export interface TokenColor {
   name?: string;
   scope: string | string[];
@@ -8,4 +10,4 @@ export interface TokenColor {
   };
 }
 
-export type Getter = () => TokenColor[];
+export type Getter = (palette: Palette) => TokenColor[];

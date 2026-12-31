@@ -12,7 +12,8 @@
 
 ### Project layout
 
-- `src/shared.ts`: the palette.
+- `src/shared.ts`: the palette type and helpers.
+- `src/palettes`: the Night and Day palettes.
 - `src/colors`: workbench colors.
 - `src/token-colors`: syntax colors, with language-specific rules in `languages`.
 - `src/semantic-colors.ts`: semantic highlighting colors.

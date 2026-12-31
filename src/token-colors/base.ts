@@ -1,14 +1,13 @@
-import { colors } from '../shared';
 import type { Getter } from './types';
 
-export const getBaseTokenColors: Getter = () => {
-  const { aurora, comment, fox, frost, fubuki, ice, kurokami, muted, sakura, sky, snow, sukonbu } = colors;
+export const getBaseTokenColors: Getter = (palette) => {
+  const { aurora, fg0, fg1, fg2, fg3, fox, fubuki, ice, kurokami, sakura, sky, sukonbu } = palette;
 
   return [
     {
       name: 'Comments',
       scope: ['comment', 'punctuation.definition.comment', 'string.comment'],
-      settings: { foreground: comment, fontStyle: 'italic' },
+      settings: { foreground: fg3, fontStyle: 'italic' },
     },
     {
       name: 'Doc comment tags',
@@ -18,17 +17,17 @@ export const getBaseTokenColors: Getter = () => {
         'keyword.other.phpdoc',
         'storage.type.class.jsdoc',
       ],
-      settings: { foreground: muted, fontStyle: 'italic' },
+      settings: { foreground: fg2, fontStyle: 'italic' },
     },
     {
       name: 'Variables',
       scope: ['variable', 'variable.other.readwrite', 'meta.definition.variable.name', 'support.variable'],
-      settings: { foreground: snow },
+      settings: { foreground: fg0 },
     },
     {
       name: 'Parameters',
       scope: ['variable.parameter', 'meta.parameter', 'entity.name.variable.parameter'],
-      settings: { foreground: frost, fontStyle: 'italic' },
+      settings: { foreground: fg1, fontStyle: 'italic' },
     },
     {
       name: 'Constants',
@@ -38,7 +37,7 @@ export const getBaseTokenColors: Getter = () => {
     {
       name: 'Language variables',
       scope: ['variable.language'],
-      settings: { foreground: sakura, fontStyle: 'italic' },
+      settings: { foreground: aurora, fontStyle: 'italic' },
     },
     {
       name: 'Keywords',
@@ -65,7 +64,7 @@ export const getBaseTokenColors: Getter = () => {
     {
       name: 'Punctuation',
       scope: ['punctuation', 'meta.brace'],
-      settings: { foreground: muted },
+      settings: { foreground: fg2 },
     },
     {
       name: 'Functions',
@@ -83,7 +82,7 @@ export const getBaseTokenColors: Getter = () => {
         'support.class',
         'storage.type.primitive',
       ],
-      settings: { foreground: sakura },
+      settings: { foreground: aurora },
     },
     {
       name: 'Strings',
@@ -98,12 +97,12 @@ export const getBaseTokenColors: Getter = () => {
         'punctuation.definition.template-expression',
         'punctuation.section.embedded',
       ],
-      settings: { foreground: aurora },
+      settings: { foreground: sakura },
     },
     {
       name: 'Regular expressions',
       scope: ['string.regexp'],
-      settings: { foreground: aurora },
+      settings: { foreground: sakura },
     },
     {
       name: 'Literals',
@@ -121,7 +120,7 @@ export const getBaseTokenColors: Getter = () => {
         'entity.name.function.macro',
         'entity.name.function.preprocessor',
       ],
-      settings: { foreground: aurora, fontStyle: 'italic' },
+      settings: { foreground: sakura, fontStyle: 'italic' },
     },
     {
       name: 'Properties',

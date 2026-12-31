@@ -1,8 +1,7 @@
-import { colors } from '../../shared';
 import type { Getter } from '../types';
 
-export const getXmlHtmlColors: Getter = () => {
-  const { fox, fubuki, sakura } = colors;
+export const getXmlHtmlColors: Getter = (palette) => {
+  const { aurora, fox, fubuki } = palette;
 
   return [
     {
@@ -13,7 +12,7 @@ export const getXmlHtmlColors: Getter = () => {
     {
       name: 'Components',
       scope: ['support.class.component', 'entity.name.tag.component'],
-      settings: { foreground: sakura },
+      settings: { foreground: aurora },
     },
     {
       name: 'Attributes',

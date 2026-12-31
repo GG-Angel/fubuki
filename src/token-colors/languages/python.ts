@@ -1,8 +1,7 @@
-import { colors } from '../../shared';
 import type { Getter } from '../types';
 
-export const getPythonColors: Getter = () => {
-  const { fubuki } = colors;
+export const getPythonColors: Getter = (palette) => {
+  const { fubuki } = palette;
 
   return [
     {

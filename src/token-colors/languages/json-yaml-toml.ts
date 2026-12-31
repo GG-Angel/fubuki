@@ -1,8 +1,7 @@
-import { colors } from '../../shared';
 import type { Getter } from '../types';
 
-export const getJsonYamlTomlColors: Getter = () => {
-  const { fubuki } = colors;
+export const getJsonYamlTomlColors: Getter = (palette) => {
+  const { fubuki } = palette;
 
   return [
     {

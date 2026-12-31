@@ -1,8 +1,7 @@
-import { colors } from '../../shared';
 import type { Getter } from '../types';
 
-export const getCssColors: Getter = () => {
-  const { fox, sky } = colors;
+export const getCssColors: Getter = (palette) => {
+  const { fox, sky } = palette;
 
   return [
     {

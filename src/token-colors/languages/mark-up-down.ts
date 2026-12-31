@@ -1,8 +1,7 @@
-import { colors } from '../../shared';
 import type { Getter } from '../types';
 
-export const getMarkUpDownColors: Getter = () => {
-  const { fox, fubuki, muted, sakura, sky, sukonbu } = colors;
+export const getMarkUpDownColors: Getter = (palette) => {
+  const { fg2, fox, fubuki, sakura, sky, sukonbu } = palette;
 
   return [
     {
@@ -23,7 +22,7 @@ export const getMarkUpDownColors: Getter = () => {
     {
       name: 'Markdown strikethrough',
       scope: ['markup.strikethrough'],
-      settings: { foreground: muted, fontStyle: 'strikethrough' },
+      settings: { foreground: fg2, fontStyle: 'strikethrough' },
     },
     {
       name: 'Markdown links',
@@ -38,7 +37,7 @@ export const getMarkUpDownColors: Getter = () => {
     {
       name: 'Markdown quotes',
       scope: ['markup.quote'],
-      settings: { foreground: muted, fontStyle: 'italic' },
+      settings: { foreground: fg2, fontStyle: 'italic' },
     },
     {
       name: 'Markdown list markers',

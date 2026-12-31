@@ -1,4 +1,4 @@
-import { type ColorKey, colors, type HexColor } from './shared';
+import type { ColorKey, HexColor, Palette } from './shared';
 
 interface ContrastCheck {
   foreground: ColorKey;
@@ -20,20 +20,14 @@ export const contrastRatio = (a: HexColor, b: HexColor) => {
   return (lighter + 0.05) / (darker + 0.05);
 };
 
-const minimumRatios: [ColorKey, number][] = [
-  ['snow', 7],
-  ['frost', 4.5],
-  ['muted', 4.5],
-  ['comment', 3.5],
-  ['fubuki', 7],
-  ['sky', 7],
-  ['sukonbu', 7],
-  ['fox', 7],
-  ['sakura', 7],
-  ['aurora', 7],
-  ['kurokami', 7],
-  ['ice', 7],
+const textMinimums: [ColorKey, number][] = [
+  ['fg0', 7],
+  ['fg1', 4.5],
+  ['fg2', 4.5],
+  ['fg3', 3.5],
 ];
+
+const accents: ColorKey[] = ['fubuki', 'sky', 'sukonbu', 'fox', 'sakura', 'aurora', 'kurokami', 'ice'];
 
 const surfaceLeniency: [ColorKey, number][] = [
   ['bg0', 1],
@@ -43,23 +37,23 @@ const surfaceLeniency: [ColorKey, number][] = [
   ['selection', 0.65],
 ];
 
-const textOnAccent: [ColorKey, ColorKey][] = [
-  ['bg0', 'fubuki'],
-  ['bg0', 'fox'],
-  ['bg0', 'kurokami'],
-];
+const accentFills: ColorKey[] = ['fubuki', 'fox', 'kurokami', 'ice'];
 
-const check = (foreground: ColorKey, background: ColorKey, minimum: number): ContrastCheck => ({
-  foreground,
-  background,
-  minimum,
-  ratio: contrastRatio(colors[foreground], colors[background]),
-});
+export const findContrastFailures = (palette: Palette, accentMinimum: number) => {
+  const check = (foreground: ColorKey, background: ColorKey, minimum: number): ContrastCheck => ({
+    foreground,
+    background,
+    minimum,
+    ratio: contrastRatio(palette[foreground], palette[background]),
+  });
 
-export const findContrastFailures = () => {
+  const minimumRatios: [ColorKey, number][] = [
+    ...textMinimums,
+    ...accents.map((accent): [ColorKey, number] => [accent, accentMinimum]),
+  ];
   const textChecks = surfaceLeniency.flatMap(([background, leniency]) =>
     minimumRatios.map(([foreground, minimum]) => check(foreground, background, minimum * leniency)),
   );
-  const accentChecks = textOnAccent.map(([foreground, background]) => check(foreground, background, 4.5));
+  const accentChecks = accentFills.map((background) => check('onAccent', background, 4.5));
   return [...textChecks, ...accentChecks].filter(({ ratio, minimum }) => ratio < minimum);
 };
