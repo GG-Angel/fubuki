@@ -21,6 +21,7 @@ export const getBaseColors: Getter = (palette) => {
     fg4,
     green,
     magenta,
+    modified,
     onAccent,
     purple,
     red,
@@ -170,7 +171,7 @@ export const getBaseColors: Getter = (palette) => {
 
     'editorGutter.background': bg1,
     'editorGutter.addedBackground': withAlpha(green, 0.7),
-    'editorGutter.modifiedBackground': withAlpha(blue, 0.7),
+    'editorGutter.modifiedBackground': withAlpha(modified, 0.7),
     'editorGutter.deletedBackground': withAlpha(red, 0.7),
     'editorGutter.foldingControlForeground': fg2,
 
@@ -181,7 +182,7 @@ export const getBaseColors: Getter = (palette) => {
     'editorOverviewRuler.warningForeground': yellow,
     'editorOverviewRuler.infoForeground': cyan,
     'editorOverviewRuler.addedForeground': withAlpha(green, 0.6),
-    'editorOverviewRuler.modifiedForeground': withAlpha(blue, 0.6),
+    'editorOverviewRuler.modifiedForeground': withAlpha(modified, 0.6),
     'editorOverviewRuler.deletedForeground': withAlpha(red, 0.6),
 
     'editorWidget.background': bg2,
@@ -206,8 +207,8 @@ export const getBaseColors: Getter = (palette) => {
 
     'merge.currentHeaderBackground': withAlpha(green, 0.35),
     'merge.currentContentBackground': withAlpha(green, 0.12),
-    'merge.incomingHeaderBackground': withAlpha(blue, 0.35),
-    'merge.incomingContentBackground': withAlpha(blue, 0.12),
+    'merge.incomingHeaderBackground': withAlpha(modified, 0.35),
+    'merge.incomingContentBackground': withAlpha(modified, 0.12),
 
     'peekView.border': accent,
     'peekViewEditor.background': bg0,
@@ -309,17 +310,17 @@ export const getBaseColors: Getter = (palette) => {
     'minimap.findMatchHighlight': withAlpha(yellow, 0.6),
     'minimap.errorHighlight': red,
     'minimapGutter.addedBackground': green,
-    'minimapGutter.modifiedBackground': blue,
+    'minimapGutter.modifiedBackground': modified,
     'minimapGutter.deletedBackground': red,
 
     'gitDecoration.addedResourceForeground': green,
     'gitDecoration.untrackedResourceForeground': green,
-    'gitDecoration.modifiedResourceForeground': blue,
+    'gitDecoration.modifiedResourceForeground': modified,
     'gitDecoration.deletedResourceForeground': red,
     'gitDecoration.renamedResourceForeground': cyan,
     'gitDecoration.conflictingResourceForeground': yellow,
     'gitDecoration.ignoredResourceForeground': fg4,
-    'gitDecoration.stageModifiedResourceForeground': blue,
+    'gitDecoration.stageModifiedResourceForeground': modified,
     'gitDecoration.stageDeletedResourceForeground': red,
     'gitDecoration.submoduleResourceForeground': purple,
 
@@ -356,7 +357,7 @@ export const getBaseColors: Getter = (palette) => {
     'walkThrough.embeddedEditorBackground': bg0,
     'charts.foreground': fg1,
     'charts.red': red,
-    'charts.blue': blue,
+    'charts.blue': ansi.blue,
     'charts.yellow': yellow,
     'charts.orange': yellow,
     'charts.green': green,

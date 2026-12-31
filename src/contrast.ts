@@ -32,7 +32,18 @@ const textMinimums: [ColorKey, number][] = [
   ['fg3', 3.5],
 ];
 
-const accents: ColorKey[] = ['accent', 'accentHover', 'red', 'yellow', 'green', 'cyan', 'blue', 'magenta', 'purple'];
+const accents: ColorKey[] = [
+  'accent',
+  'accentHover',
+  'red',
+  'yellow',
+  'green',
+  'cyan',
+  'blue',
+  'magenta',
+  'purple',
+  'modified',
+];
 
 const syntaxRoles: SyntaxRole[] = ['keyword', 'function', 'string', 'constant', 'type', 'special', 'property'];
 

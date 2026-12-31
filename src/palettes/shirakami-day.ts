@@ -41,6 +41,7 @@ export const shirakamiDay: Palette = {
   blue: sky,
   magenta: sakura,
   purple: aurora,
+  modified: sky,
   syntax: {
     keyword: fubuki,
     function: sky,

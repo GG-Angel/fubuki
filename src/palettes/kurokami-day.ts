@@ -26,6 +26,7 @@ const gold = '#8e6503';
 const sukonbu = '#3b7a2c';
 const wisteria = '#7d4dbe';
 const jade = '#007777';
+const emerald = '#047f52';
 const rose = '#b44b69';
 const rosewood = '#8a6469';
 const cobalt = '#4066c2';
@@ -39,10 +40,11 @@ export const kurokamiDay: Palette = {
   red: crimson,
   yellow: gold,
   green: sukonbu,
-  cyan: jade,
-  blue: cobalt,
+  cyan: emerald,
+  blue: emerald,
   magenta: peony,
   purple: wisteria,
+  modified: gold,
   syntax: {
     keyword: crimson,
     function: gold,

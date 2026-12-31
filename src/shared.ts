@@ -28,6 +28,7 @@ export interface Palette {
   blue: HexColor;
   magenta: HexColor;
   purple: HexColor;
+  modified: HexColor;
 
   syntax: {
     keyword: HexColor;

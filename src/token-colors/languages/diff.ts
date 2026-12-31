@@ -1,7 +1,7 @@
 import type { Getter } from '../types';
 
 export const getDiffColors: Getter = (palette) => {
-  const { blue, green, purple, red } = palette;
+  const { green, modified, purple, red } = palette;
 
   return [
     {
@@ -17,7 +17,7 @@ export const getDiffColors: Getter = (palette) => {
     {
       name: 'Diff changed',
       scope: ['markup.changed'],
-      settings: { foreground: blue },
+      settings: { foreground: modified },
     },
     {
       name: 'Diff headers',
