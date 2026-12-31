@@ -6,7 +6,7 @@
     "useIgnoreFile": true
   },
   "files": {
-    "includes": ["**", "!!code-examples", "!!CHANGELOG.md"]
+    "includes": ["**", "!!code-examples", "!!CHANGELOG.md", "!!.release-please-manifest.json"]
   },
   "formatter": {
     "indentStyle": "space",
