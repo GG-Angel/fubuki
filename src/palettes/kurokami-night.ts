@@ -26,7 +26,7 @@ const gold = '#ebc573';
 const sukonbu = '#aed09c';
 const wisteria = '#c2a7f4';
 const jade = '#73d1ca';
-const steel = '#afbfd5';
+const rosewood = '#cfa5aa';
 const periwinkle = '#95b0eb';
 const peony = '#efa3c7';
 
@@ -46,10 +46,10 @@ export const kurokamiNight: Palette = {
     keyword: crimson,
     function: gold,
     string: sukonbu,
-    constant: wisteria,
+    constant: blush,
     type: ember,
-    special: jade,
-    property: steel,
+    special: peony,
+    property: rosewood,
   },
   onAccent: surfaces.bg0,
   shadow: '#00000066',

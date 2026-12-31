@@ -22,7 +22,8 @@ const text = {
 const fubuki = '#03798f';
 const sky = '#3267db';
 const sukonbu = '#1c7e42';
-const fox = '#a35a0b';
+const fox = '#b25603';
+const gold = '#8a6b04';
 const sakura = '#a3528b';
 const aurora = '#7d57cd';
 const kurokami = '#b8494f';
@@ -34,7 +35,7 @@ export const shirakamiDay: Palette = {
   accent: fubuki,
   accentHover: ice,
   red: kurokami,
-  yellow: fox,
+  yellow: gold,
   green: sukonbu,
   cyan: fubuki,
   blue: sky,
@@ -45,7 +46,7 @@ export const shirakamiDay: Palette = {
     function: sky,
     string: sukonbu,
     constant: fox,
-    type: aurora,
+    type: gold,
     special: sakura,
     property: ice,
   },
@@ -55,7 +56,7 @@ export const shirakamiDay: Palette = {
     black: text.fg1,
     red: kurokami,
     green: sukonbu,
-    yellow: fox,
+    yellow: gold,
     blue: sky,
     magenta: sakura,
     cyan: fubuki,
@@ -63,7 +64,7 @@ export const shirakamiDay: Palette = {
     brightBlack: text.fg2,
     brightRed: '#973038',
     brightGreen: '#00632b',
-    brightYellow: '#844100',
+    brightYellow: '#745600',
     brightBlue: '#1d4cb7',
     brightMagenta: '#843a6f',
     brightCyan: '#005e72',
