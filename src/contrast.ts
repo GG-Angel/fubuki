@@ -1,9 +1,4 @@
-import type { ColorKey, HexColor, Palette, SyntaxRole } from './shared';
-
-interface Swatch {
-  name: string;
-  color: HexColor;
-}
+import type { ColorKey, HexColor, Palette } from './shared.ts';
 
 interface ContrastCheck {
   foreground: string;
@@ -15,14 +10,15 @@ interface ContrastCheck {
 const relativeLuminance = (color: HexColor) => {
   const [r, g, b] = [1, 3, 5].map((start) => {
     const channel = parseInt(color.slice(start, start + 2), 16) / 255;
-    return channel <= 0.03928 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4;
+    return channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4;
   });
   return 0.2126 * r + 0.7152 * g + 0.0722 * b;
 };
 
-export const contrastRatio = (a: HexColor, b: HexColor) => {
-  const [lighter, darker] = [relativeLuminance(a), relativeLuminance(b)].sort((x, y) => y - x);
-  return (lighter + 0.05) / (darker + 0.05);
+const contrastRatio = (a: HexColor, b: HexColor) => {
+  const luminanceA = relativeLuminance(a);
+  const luminanceB = relativeLuminance(b);
+  return (Math.max(luminanceA, luminanceB) + 0.05) / (Math.min(luminanceA, luminanceB) + 0.05);
 };
 
 const textMinimums: [ColorKey, number][] = [
@@ -32,7 +28,7 @@ const textMinimums: [ColorKey, number][] = [
   ['fg3', 3.5],
 ];
 
-const accents: ColorKey[] = [
+const hueKeys: ColorKey[] = [
   'accent',
   'accentHover',
   'red',
@@ -45,9 +41,7 @@ const accents: ColorKey[] = [
   'modified',
 ];
 
-const syntaxRoles: SyntaxRole[] = ['keyword', 'function', 'string', 'constant', 'type', 'special', 'property'];
-
-const surfaceLeniency: [ColorKey, number][] = [
+const backgroundLeniency: [ColorKey, number][] = [
   ['bg0', 1],
   ['bg1', 1],
   ['bg2', 0.9],
@@ -55,27 +49,28 @@ const surfaceLeniency: [ColorKey, number][] = [
   ['selection', 0.65],
 ];
 
-const accentFills: ColorKey[] = ['accent', 'accentHover', 'red', 'yellow'];
+const onAccentBackgrounds: ColorKey[] = ['accent', 'accentHover', 'red', 'yellow'];
 
-export const findContrastFailures = (palette: Palette, accentMinimum: number) => {
-  const colorSwatch = (key: ColorKey): Swatch => ({ name: key, color: palette[key] });
-  const syntaxSwatch = (role: SyntaxRole): Swatch => ({ name: `syntax.${role}`, color: palette.syntax[role] });
-
-  const check = (foreground: Swatch, background: Swatch, minimum: number): ContrastCheck => ({
-    foreground: foreground.name,
-    background: background.name,
+export const findContrastFailures = (palette: Palette, colorMinimum: number) => {
+  const check = (name: string, color: HexColor, background: ColorKey, minimum: number): ContrastCheck => ({
+    foreground: name,
+    background,
     minimum,
-    ratio: contrastRatio(foreground.color, background.color),
+    ratio: contrastRatio(color, palette[background]),
   });
 
   const foregrounds = [
-    ...textMinimums.map(([key, minimum]) => ({ swatch: colorSwatch(key), minimum })),
-    ...accents.map((key) => ({ swatch: colorSwatch(key), minimum: accentMinimum })),
-    ...syntaxRoles.map((role) => ({ swatch: syntaxSwatch(role), minimum: accentMinimum })),
+    ...textMinimums.map(([key, minimum]) => ({ name: key, color: palette[key], minimum })),
+    ...hueKeys.map((key) => ({ name: key, color: palette[key], minimum: colorMinimum })),
+    ...Object.entries(palette.syntax).map(([role, color]) => ({
+      name: `syntax.${role}`,
+      color,
+      minimum: colorMinimum,
+    })),
   ];
-  const textChecks = surfaceLeniency.flatMap(([background, leniency]) =>
-    foregrounds.map(({ swatch, minimum }) => check(swatch, colorSwatch(background), minimum * leniency)),
+  const textChecks = backgroundLeniency.flatMap(([background, leniency]) =>
+    foregrounds.map(({ name, color, minimum }) => check(name, color, background, minimum * leniency)),
   );
-  const accentChecks = accentFills.map((background) => check(colorSwatch('onAccent'), colorSwatch(background), 4.5));
-  return [...textChecks, ...accentChecks].filter(({ ratio, minimum }) => ratio < minimum);
+  const onAccentChecks = onAccentBackgrounds.map((background) => check('onAccent', palette.onAccent, background, 4.5));
+  return [...textChecks, ...onAccentChecks].filter(({ ratio, minimum }) => ratio < minimum);
 };

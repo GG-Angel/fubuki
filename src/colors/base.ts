@@ -1,7 +1,6 @@
-import { transparent, withAlpha } from '../shared';
-import type { Getter } from './types';
+import { type HexColor, type Palette, transparent, withAlpha } from '../shared.ts';
 
-export const getBaseColors: Getter = (palette) => {
+export const getBaseColors = (palette: Palette): Record<string, HexColor> => {
   const {
     accent,
     accentHover,
@@ -28,6 +27,7 @@ export const getBaseColors: Getter = (palette) => {
     selection,
     selectionInactive,
     shadow,
+    syntax,
     yellow,
   } = palette;
 
@@ -65,6 +65,10 @@ export const getBaseColors: Getter = (palette) => {
     'activityBar.activeBackground': bg1,
     'activityBarBadge.background': accent,
     'activityBarBadge.foreground': onAccent,
+    'activityErrorBadge.background': red,
+    'activityErrorBadge.foreground': onAccent,
+    'activityWarningBadge.background': yellow,
+    'activityWarningBadge.foreground': onAccent,
     'activityBarTop.foreground': fg0,
     'activityBarTop.activeBorder': accent,
     'activityBarTop.inactiveForeground': fg3,
@@ -145,6 +149,8 @@ export const getBaseColors: Getter = (palette) => {
     'editorWhitespace.foreground': fg4,
     'editorRuler.foreground': border,
     'editorCodeLens.foreground': fg3,
+    'editorLightBulb.foreground': yellow,
+    'editorLightBulbAutoFix.foreground': accent,
     'editorBracketMatch.background': withAlpha(accent, 0.12),
     'editorBracketMatch.border': withAlpha(accent, 0.5),
     'editorBracketHighlight.foreground1': accent,
@@ -199,11 +205,24 @@ export const getBaseColors: Getter = (palette) => {
     'editorHoverWidget.border': border,
     'editorHoverWidget.statusBarBackground': bg0,
 
+    'symbolIcon.functionForeground': syntax.function,
+    'symbolIcon.methodForeground': syntax.function,
+    'symbolIcon.constructorForeground': syntax.function,
+    'symbolIcon.classForeground': syntax.type,
+    'symbolIcon.interfaceForeground': syntax.type,
+    'symbolIcon.enumeratorForeground': syntax.type,
+    'symbolIcon.eventForeground': syntax.type,
+    'symbolIcon.fieldForeground': syntax.property,
+    'symbolIcon.variableForeground': syntax.property,
+    'symbolIcon.enumeratorMemberForeground': syntax.constant,
+
     'diffEditor.insertedTextBackground': withAlpha(green, 0.14),
     'diffEditor.removedTextBackground': withAlpha(red, 0.14),
     'diffEditor.insertedLineBackground': withAlpha(green, 0.07),
     'diffEditor.removedLineBackground': withAlpha(red, 0.07),
     'diffEditor.diagonalFill': border,
+    'multiDiffEditor.headerBackground': bg0,
+    'multiDiffEditor.border': border,
 
     'merge.currentHeaderBackground': withAlpha(green, 0.35),
     'merge.currentContentBackground': withAlpha(green, 0.12),
@@ -324,11 +343,24 @@ export const getBaseColors: Getter = (palette) => {
     'gitDecoration.stageDeletedResourceForeground': red,
     'gitDecoration.submoduleResourceForeground': purple,
 
+    'scmGraph.foreground1': accent,
+    'scmGraph.foreground2': magenta,
+    'scmGraph.foreground3': yellow,
+    'scmGraph.foreground4': ansi.blue,
+    'scmGraph.foreground5': green,
+    'scmGraph.historyItemBaseRefColor': purple,
+    'scmGraph.historyItemHoverAdditionsForeground': green,
+    'scmGraph.historyItemHoverDeletionsForeground': red,
+
     'terminal.background': bg0,
     'terminal.foreground': fg0,
     'terminalCursor.foreground': accent,
     'terminal.selectionBackground': selection,
     'terminal.border': border,
+    'terminalStickyScrollHover.background': bg3,
+    'terminalCommandDecoration.defaultBackground': fg4,
+    'terminalCommandDecoration.successBackground': green,
+    'terminalCommandDecoration.errorBackground': red,
     'terminal.ansiBlack': ansi.black,
     'terminal.ansiRed': ansi.red,
     'terminal.ansiGreen': ansi.green,
@@ -351,10 +383,17 @@ export const getBaseColors: Getter = (palette) => {
     'editor.stackFrameHighlightBackground': withAlpha(yellow, 0.12),
     'editor.focusedStackFrameHighlightBackground': withAlpha(green, 0.12),
 
+    'chat.slashCommandBackground': withAlpha(accent, 0.2),
+    'chat.slashCommandForeground': accent,
+    'chat.editedFileForeground': modified,
+    'chat.linesAddedForeground': green,
+    'chat.linesRemovedForeground': red,
+
     'settings.headerForeground': fg0,
     'settings.modifiedItemIndicator': accent,
     'welcomePage.tileBackground': bg2,
     'walkThrough.embeddedEditorBackground': bg0,
+
     'charts.foreground': fg1,
     'charts.red': red,
     'charts.blue': ansi.blue,

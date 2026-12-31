@@ -65,8 +65,6 @@ export interface Palette {
 
 export type ColorKey = Exclude<keyof Palette, 'syntax' | 'ansi'>;
 
-export type SyntaxRole = keyof Palette['syntax'];
-
 export const withAlpha = (color: HexColor, opacity: number): HexColor =>
   `${color}${Math.round(opacity * 255)
     .toString(16)

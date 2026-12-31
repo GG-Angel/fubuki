@@ -1,4 +1,4 @@
-import type { Palette } from '../shared';
+import type { Palette } from '../shared.ts';
 
 const surfaces = {
   bg0: '#f5f1f1',

@@ -1,6 +1,6 @@
-import type { Getter } from '../types';
+import type { TokenColorsGetter } from '../types.ts';
 
-export const getXmlHtmlColors: Getter = (palette) => {
+export const getXmlHtmlColors: TokenColorsGetter = (palette) => {
   const { syntax } = palette;
 
   return [

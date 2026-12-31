@@ -1,13 +1,13 @@
-import type { Palette } from '../shared';
+import type { HexColor, Palette } from '../shared.ts';
 
 export interface TokenColor {
   name?: string;
   scope: string | string[];
   settings: {
-    foreground?: string;
-    background?: string;
+    foreground?: HexColor;
+    background?: HexColor;
     fontStyle?: string;
   };
 }
 
-export type Getter = (palette: Palette) => TokenColor[];
+export type TokenColorsGetter = (palette: Palette) => TokenColor[];

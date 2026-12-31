@@ -1,12 +1,12 @@
-import type { Getter } from '../types';
+import type { TokenColorsGetter } from '../types.ts';
 
-export const getMarkUpDownColors: Getter = (palette) => {
+export const getMarkdownColors: TokenColorsGetter = (palette) => {
   const { fg2, syntax } = palette;
 
   return [
     {
       name: 'Markdown headings',
-      scope: ['markup.heading', 'markup.heading entity.name', 'entity.name.section'],
+      scope: ['markup.heading', 'entity.name.section'],
       settings: { foreground: syntax.keyword, fontStyle: 'bold' },
     },
     {

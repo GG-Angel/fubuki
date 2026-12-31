@@ -15,14 +15,11 @@
   },
   "linter": {
     "rules": {
-      "preset": "recommended",
       "complexity": {
         "noExcessiveCognitiveComplexity": "error",
         "noExcessiveNestedCallbacks": "error",
-        "noExcessiveNestedTestSuites": "error",
         "noForEach": "error",
         "noImplicitCoercions": "error",
-        "noPlaywrightUselessAwait": "error",
         "noUnnecessaryTemplateExpression": "error",
         "noUselessCatchBinding": "error",
         "noUselessStringConcat": "error",
@@ -34,8 +31,6 @@
         "useWhile": "error"
       },
       "correctness": {
-        "noNestedComponentDefinitions": "error",
-        "noReactPropAssignments": "error",
         "noUndeclaredDependencies": "error",
         "noUnusedInstantiation": "error"
       },
@@ -54,7 +49,6 @@
         "noNestedSwitch": "error",
         "noSelfImport": "error",
         "noSharedBranchCode": "error",
-        "noTailwindRawColors": "error",
         "noUnmodifiedLoopCondition": "error",
         "noUnreadableForOfExpression": "error",
         "noUnreadableIife": "error",
@@ -70,14 +64,10 @@
         "useConsistentTupleLabels": "error",
         "useElseIf": "error",
         "useExhaustiveSwitchCases": "error",
-        "useExpectEqualityMatcher": "error",
-        "useExpectToContain": "error",
-        "useExpectToHaveLength": "error",
         "useIncludes": "error",
         "useNegativeIndex": "error",
         "usePromiseRejectErrors": "error",
-        "useSetMethods": "error",
-        "useTailwindSortedClasses": "error"
+        "useSetMethods": "error"
       },
       "performance": {
         "noBarrelFile": "error",
@@ -85,18 +75,13 @@
       },
       "style": {
         "noCommonJs": "error",
-        "noDoneCallback": "error",
         "noEnum": "error",
         "noInferrableTypes": "error",
-        "noInlineStyles": "error",
         "noMultiAssign": "error",
         "noNamespace": "error",
         "noNegationElse": "error",
         "noNestedTernary": "error",
         "noParameterAssign": "error",
-        "noPlaywrightElementHandle": "error",
-        "noPlaywrightEval": "error",
-        "noPlaywrightWaitForSelector": "error",
         "noSubstr": "error",
         "noUnusedTemplateLiteral": "error",
         "noUselessElse": "error",
@@ -112,16 +97,12 @@
         "useDefaultParameterLast": "error",
         "useErrorCause": "error",
         "useForOf": "error",
-        "useFragmentSyntax": "error",
         "useImportsFirst": "error",
         "useObjectSpread": "error",
         "useReadonlyClassProperties": "error",
-        "useSelfClosingElements": "error",
         "useShorthandAssign": "error",
         "useSingleVarDeclarator": "error",
         "useSpreadOverApply": "error",
-        "useTestHooksInOrder": "error",
-        "useTestHooksOnTop": "error",
         "useThrowNewError": "error",
         "useThrowOnlyError": "error",
         "useTrimStartEnd": "error",
@@ -131,28 +112,17 @@
         "noAlert": "error",
         "noConstantBinaryExpressions": "error",
         "noDeprecatedImports": "error",
-        "noDuplicateSelectors": "error",
-        "noDuplicatedSpreadProps": "error",
         "noEmptyBlockStatements": "error",
         "noEqualsToNull": "error",
         "noEvolvingTypes": "error",
         "noForIn": "error",
         "noImportCycles": "error",
-        "noLeakedRender": "error",
         "noLoopFunc": "error",
         "noNestedPromises": "error",
         "noParametersOnlyUsedInRecursion": "error",
-        "noPlaywrightForceOption": "error",
-        "noPlaywrightNetworkidle": "error",
-        "noPlaywrightPagePause": "error",
-        "noPlaywrightWaitForNavigation": "error",
-        "noPlaywrightWaitForTimeout": "error",
-        "noReactForwardRef": "error",
         "noReturnAssign": "error",
         "noShadow": "error",
-        "noSkippedTests": "error",
         "noUnassignedVariables": "error",
-        "noUnknownAttribute": "error",
         "noUnnecessaryConditions": "error",
         "noUnusedExpressions": "error",
         "noVar": "error",
@@ -168,24 +138,12 @@
       "quoteStyle": "single"
     }
   },
-  "html": {
-    "experimentalFullSupportEnabled": true,
-    "formatter": {
-      "enabled": true,
-      "selfCloseVoidElements": "always"
-    }
-  },
   "markdown": {
     "formatter": {
       "enabled": true
     }
   },
   "yaml": {
-    "formatter": {
-      "quoteStyle": "single"
-    }
-  },
-  "css": {
     "formatter": {
       "quoteStyle": "single"
     }

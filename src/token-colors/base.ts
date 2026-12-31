@@ -1,6 +1,6 @@
-import type { Getter } from './types';
+import type { TokenColorsGetter } from './types.ts';
 
-export const getBaseTokenColors: Getter = (palette) => {
+export const getBaseTokenColors: TokenColorsGetter = (palette) => {
   const { fg0, fg1, fg2, fg3, red, syntax, yellow } = palette;
 
   return [
@@ -15,23 +15,22 @@ export const getBaseTokenColors: Getter = (palette) => {
         'comment.block.documentation storage.type',
         'comment.block.documentation entity.name.type',
         'keyword.other.phpdoc',
-        'storage.type.class.jsdoc',
       ],
       settings: { foreground: fg2, fontStyle: 'italic' },
     },
     {
       name: 'Variables',
-      scope: ['variable', 'variable.other.readwrite', 'meta.definition.variable.name', 'support.variable'],
+      scope: ['variable', 'support.variable'],
       settings: { foreground: fg0 },
     },
     {
       name: 'Parameters',
-      scope: ['variable.parameter', 'meta.parameter', 'entity.name.variable.parameter'],
+      scope: ['variable.parameter', 'entity.name.variable.parameter'],
       settings: { foreground: fg1, fontStyle: 'italic' },
     },
     {
       name: 'Constants',
-      scope: ['variable.other.constant', 'variable.other.enummember', 'constant.other', 'entity.name.constant'],
+      scope: ['variable.other.enummember', 'constant.other', 'entity.name.constant'],
       settings: { foreground: syntax.constant },
     },
     {
@@ -48,6 +47,7 @@ export const getBaseTokenColors: Getter = (palette) => {
         'keyword.operator.new',
         'keyword.operator.expression',
         'keyword.operator.wordlike',
+        'keyword.operator.logical.python',
       ],
       settings: { foreground: syntax.keyword },
     },
@@ -90,18 +90,14 @@ export const getBaseTokenColors: Getter = (palette) => {
       settings: { foreground: syntax.string },
     },
     {
-      name: 'Escapes and interpolation',
+      name: 'Escapes, interpolation and regex',
       scope: [
         'constant.character.escape',
         'constant.other.placeholder',
         'punctuation.definition.template-expression',
         'punctuation.section.embedded',
+        'string.regexp',
       ],
-      settings: { foreground: syntax.special },
-    },
-    {
-      name: 'Regular expressions',
-      scope: ['string.regexp'],
       settings: { foreground: syntax.special },
     },
     {
@@ -112,7 +108,6 @@ export const getBaseTokenColors: Getter = (palette) => {
     {
       name: 'Decorators and macros',
       scope: [
-        'meta.decorator',
         'punctuation.decorator',
         'entity.name.function.decorator',
         'meta.annotation',
@@ -136,8 +131,13 @@ export const getBaseTokenColors: Getter = (palette) => {
       settings: { foreground: syntax.property },
     },
     {
+      name: 'Config file keys',
+      scope: ['support.type.property-name.json', 'support.type.property-name.toml', 'keyword.key.toml'],
+      settings: { foreground: syntax.keyword },
+    },
+    {
       name: 'Invalid',
-      scope: ['invalid', 'invalid.illegal'],
+      scope: ['invalid'],
       settings: { foreground: red },
     },
     {

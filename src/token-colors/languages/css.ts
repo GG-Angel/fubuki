@@ -1,6 +1,6 @@
-import type { Getter } from '../types';
+import type { TokenColorsGetter } from '../types.ts';
 
-export const getCssColors: Getter = (palette) => {
+export const getCssColors: TokenColorsGetter = (palette) => {
   const { syntax } = palette;
 
   return [
@@ -10,13 +10,14 @@ export const getCssColors: Getter = (palette) => {
         'entity.other.attribute-name.class.css',
         'entity.other.attribute-name.id.css',
         'entity.other.attribute-name.pseudo-class.css',
+        'entity.other.attribute-name.pseudo-element.css',
         'entity.name.tag.css',
       ],
       settings: { foreground: syntax.function, fontStyle: '' },
     },
     {
-      name: 'CSS units and colors',
-      scope: ['keyword.other.unit', 'constant.other.color'],
+      name: 'CSS units',
+      scope: ['keyword.other.unit'],
       settings: { foreground: syntax.constant },
     },
   ];

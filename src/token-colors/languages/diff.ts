@@ -1,6 +1,6 @@
-import type { Getter } from '../types';
+import type { TokenColorsGetter } from '../types.ts';
 
-export const getDiffColors: Getter = (palette) => {
+export const getDiffColors: TokenColorsGetter = (palette) => {
   const { green, modified, purple, red } = palette;
 
   return [
