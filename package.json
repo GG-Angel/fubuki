@@ -1,0 +1,62 @@
+{
+  "name": "fubuki-night",
+  "displayName": "Fubuki Night",
+  "description": "A minimal, readable dark theme inspired by Shirakami Fubuki",
+  "version": "0.0.0",
+  "author": "GG-Angel (https://github.com/GG-Angel)",
+  "publisher": "gg-angel",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Themes"
+  ],
+  "keywords": [
+    "theme",
+    "dark theme",
+    "minimal",
+    "hololive",
+    "fubuki"
+  ],
+  "galleryBanner": {
+    "color": "#131720",
+    "theme": "dark"
+  },
+  "homepage": "https://github.com/GG-Angel/fubuki",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/GG-Angel/fubuki.git"
+  },
+  "bugs": {
+    "url": "https://github.com/GG-Angel/fubuki/issues"
+  },
+  "contributes": {
+    "themes": [
+      {
+        "label": "Fubuki Night",
+        "uiTheme": "vs-dark",
+        "path": "./themes/fubuki-night.json"
+      }
+    ]
+  },
+  "private": true,
+  "scripts": {
+    "dev": "tsx watch ./src/main.ts",
+    "build": "tsx ./src/main.ts",
+    "package": "npm run build && vsce package",
+    "typecheck": "tsc",
+    "lint": "biome lint .",
+    "format": "biome format --write .",
+    "check": "biome check ."
+  },
+  "license": "MIT",
+  "type": "module",
+  "devDependencies": {
+    "@biomejs/biome": "2.6.12",
+    "@types/node": "^26.6.12",
+    "@vscode/vsce": "^4.1.1",
+    "ovsx": "^1.5.0",
+    "tsx": "^4.23.18",
+    "typescript": "^6.0.3"
+  }
+}

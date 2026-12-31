@@ -1,0 +1,18 @@
+/* Layout for the settings page. */
+:root {
+  --accent: #6fd3ec;
+  --radius: 8px;
+}
+
+.settings > .row:hover,
+#sidebar a:focus-visible {
+  color: var(--accent);
+  border-radius: calc(var(--radius) * 2);
+  transition: color 120ms ease-in-out;
+}
+
+@media (max-width: 600px) {
+  .settings {
+    grid-template-columns: 1fr;
+  }
+}
