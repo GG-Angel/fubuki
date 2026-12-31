@@ -13,34 +13,37 @@ Search for `Fubuki` in the Extensions view, or run:
 code --install-extension gg-angel.fubuki
 ```
 
+To install from a clone instead, with Node.js (version in `.tool-versions`):
+
+```sh
+git clone https://github.com/GG-Angel/fubuki.git
+cd fubuki
+npm install
+npm run package -- --out fubuki.vsix
+code --install-extension fubuki.vsix
+```
+
+Rerun the last two commands after pulling changes to update it.
+
 Then pick one of the four themes with `Preferences: Color Theme`.
 
-## Palettes
+## Screenshots
 
-### Shirakami
+### Shirakami Night
 
-| Name     | Night     | Day       | Used for                   |
-| -------- | --------- | --------- | -------------------------- |
-| Fubuki   | `#6fd3ec` | `#03798f` | keywords, tags, focus      |
-| Sky      | `#86aefc` | `#3267db` | functions, methods         |
-| Sukonbu  | `#a3dbb0` | `#1c7e42` | strings, added lines       |
-| Fox      | `#f2bd7f` | `#a35a0b` | numbers, literals          |
-| Sakura   | `#ecabd5` | `#a3528b` | regex, escapes, decorators |
-| Aurora   | `#b7a3f3` | `#7d57cd` | types, classes, `this`     |
-| Kurokami | `#e49597` | `#b8494f` | errors, deleted lines      |
-| Ice      | `#acc8e4` | `#497198` | properties, operators      |
+![Shirakami Night](images/shirakami-night.png)
 
-### Kurokami
+### Shirakami Day
 
-| Name     | Night     | Day       | Used for                      |
-| -------- | --------- | --------- | ----------------------------- |
-| Crimson  | `#fa7b7f` | `#b32035` | keywords, tags, focus, errors |
-| Gold     | `#ebc573` | `#8e6503` | functions, methods            |
-| Sukonbu  | `#aed09c` | `#3b7a2c` | strings, added lines          |
-| Wisteria | `#c2a7f4` | `#7d4dbe` | numbers, literals             |
-| Ember    | `#f5ab77` | `#ae520a` | types, classes, `this`        |
-| Jade     | `#73d1ca` | `#007777` | regex, escapes, decorators    |
-| Steel    | `#afbfd5` | `#586d89` | properties, operators         |
+![Shirakami Day](images/shirakami-day.png)
+
+### Kurokami Night
+
+![Kurokami Night](images/kurokami-night.png)
+
+### Kurokami Day
+
+![Kurokami Day](images/kurokami-day.png)
 
 In the Night themes, syntax colors have at least 7:1 contrast against the editor background; in the Day themes, at least 4.5:1. The build fails if a change drops any color below its minimum.
 
@@ -61,9 +64,9 @@ Colors can be overridden in your settings:
 }
 ```
 
-## Contributing
+## Development
 
-See [CONTRIBUTING.md](CONTRIBUTING.md).
+Run `npm install`, then `npm run dev` to rebuild the themes on every change, and press F5 to preview them on the files in `code-examples`. Palettes live in `src/palettes`, one file per theme. Commits use [Conventional Commits](https://www.conventionalcommits.org), which release-please turns into versions and the changelog.
 
 ## License
 
