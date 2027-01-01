@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.2.0](https://github.com/GG-Angel/fubuki/compare/fubuki-v1.1.0...fubuki-v1.2.0) (2027-01-01)
+
+
+### Features
+
+* rename extension to Shirakami Fubuki Theme ([c1a2b7c](https://github.com/GG-Angel/fubuki/commit/c1a2b7c9d5212913803619abce46a73456cf56a9))
+
+
+### Bug Fixes
+
+* update name and description ([f97f71f](https://github.com/GG-Angel/fubuki/commit/f97f71ff09e9934ccd524ec665d62878e0988eb7))
+
 ## [1.1.0](https://github.com/GG-Angel/fubuki/compare/fubuki-v1.0.0...fubuki-v1.1.0) (2026-12-31)
 
 
