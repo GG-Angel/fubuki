@@ -1,4 +1,4 @@
-# Fubuki
+# Shirakami Fubuki Theme
 
 VS Code themes inspired by Hololive's [Shirakami Fubuki](https://hololive.hololivepro.com/en/talents/shirakami-fubuki/ "omg it's the girl from fortnite") and her alter ego, [Kurokami Fubuki](https://hololive.wiki/wiki/Shirakami_Fubuki#Kurokami).
 
@@ -37,12 +37,11 @@ code --install-extension fubuki.vsix
 }
 ```
 
-## Develop
+## Development
 
 - `npm run dev` rebuilds the themes on every change.
 - Press <kbd>F5</kbd> to preview them on the files in `code-examples`.
 - Palettes live in `src/palettes`, one file per theme.
-- Commits follow [Conventional Commits](https://www.conventionalcommits.org) so release-please can version them.
 
 ## License
 

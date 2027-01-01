@@ -1,7 +1,7 @@
 {
   "name": "fubuki",
   "displayName": "Shirakami Fubuki Theme",
-  "description": "Dark and light themes inspired by Hololive's Shirakami Fubuki and Kurokami Fubuki",
+  "description": "Themes inspired by Shirakami Fubuki from Hololive.",
   "version": "1.1.0",
   "author": "GG-Angel (https://github.com/GG-Angel)",
   "publisher": "ggangel",
@@ -17,7 +17,9 @@
     "dark theme",
     "light theme",
     "hololive",
-    "fubuki"
+    "shirakami",
+    "fubuki",
+    "kurokami"
   ],
   "galleryBanner": {
     "color": "#131720",
