@@ -61,14 +61,14 @@ jobs:
       - name: Package extension
         run: npm run package
 
+      - name: Attach package to release
+        run: gh release upload "$TAG" *.vsix --clobber
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ needs.release.outputs.tag }}
+
       - name: Publish to Visual Studio Marketplace
         run: npx vsce publish --packagePath *.vsix --oidc
 
       - name: Publish to Open VSX
         run: npx ovsx publish --packagePath *.vsix --trusted-publishing
-
-      - name: Attach package to release
-        run: gh release upload "$TAG" *.vsix
-        env:
-          GH_TOKEN: ${{ github.token }}
-          TAG: ${{ needs.release.outputs.tag }}
